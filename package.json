@@ -1,6 +1,6 @@
 {
   "name": "postframe",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "Chrome extension that generates standardized images of posts. This package.json only serves the development tooling (examples gallery).",
   "license": "MIT",
