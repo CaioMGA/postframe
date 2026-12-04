@@ -75,7 +75,12 @@
       // Repost: the displayed article is the original; who reposted comes from socialContext.
       const ctx = article.querySelector('[data-testid="socialContext"]');
       const ctxLink = ctx?.closest("a[href]") || ctx?.querySelector("a[href]");   // on the real X the block sits INSIDE the profile link
-      if (ctx && ctxLink && /repost|retweet|retuit|retwit|reteue|reposte/i.test(ctx.textContent)) {
+      const handleOf = (a) => (a?.getAttribute("href") || "").replace(/^\/+/, "").split("/")[0].toLowerCase();
+      // Your own repost ("You reposted"): the image shows only the original, as a plain tweet
+      // (or quote), without you in it. The reposter link points to the logged-in profile.
+      const me = handleOf(document.querySelector('a[data-testid="AppTabBar_Profile_Link"]'));
+      const ownRepost = (link) => (me && handleOf(link) === me) || /^\s*(you|você|voce|vous|tú|tu|du)\s|^\s*あなた/i.test(ctx.textContent);
+      if (ctx && ctxLink && /repost|retweet|retuit|retwit|reteue|reposte/i.test(ctx.textContent) && !ownRepost(ctxLink)) {
         const name = textOf(ctx).replace(/\s+\S+$/, "");
         const handle = "@" + (ctxLink.getAttribute("href") || "").replace(/^\/+/, "").split("/")[0];
         const { stats, time, platform } = extra; // counts and time stay on the outer card; the nested original has no footer
