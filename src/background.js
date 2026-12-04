@@ -54,6 +54,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 // Toolbar icon: opens the capture / setup panel in the current tab.
 chrome.action.onClicked.addListener(async (tab) => {
   if (!(await hasLang())) return chrome.runtime.openOptionsPage();
-  try { await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["src/sites/instagram.js", "src/sites/bluesky.js", "src/sites/reddit.js", "src/page/overlay.js"] }); }
+  // On X the extractor is a content script, which is missing in tabs opened before the extension was
+  // installed or reloaded: inject it too, or the panel falls back to empty selectors ("no post data found").
+  const onX = /^https:\/\/(x|twitter)\.com\//.test(tab.url || "");
+  const files = [...(onX ? ["src/sites/x.js"] : []), "src/sites/instagram.js", "src/sites/bluesky.js", "src/sites/reddit.js", "src/page/overlay.js"];
+  try { await chrome.scripting.executeScript({ target: { tabId: tab.id }, files }); }
   catch { chrome.runtime.openOptionsPage(); }   // restricted pages (chrome://, web store)
 });
