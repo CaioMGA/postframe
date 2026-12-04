@@ -16,7 +16,7 @@ The image is not a screen crop: it is **built from the post's data**, so it alwa
 
 ## Features
 
-- **Post data:** profile picture, name, handle, full text, time and counts (replies, reposts, likes…). For reposts and quotes, the original post appears inside the card.
+- **Post data:** profile picture, name, handle, full text, time and counts (replies, reposts, likes…). For reposts and quotes, the original post appears inside the card. Your own reposts are captured as the original post alone, without you in the image.
 - **Post images in a mosaic** (1, 2, 3 or 4), with an option to hide them.
 - **6 ready-made styles and your own:** font, colors, card, borders, shadow and glow, gradient frame, picture shape, top bar and more. Duplicate any style and edit it.
 - **Google Fonts:** pick a font from the list or type any Google Fonts family.
